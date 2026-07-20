@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT N5 Japanese Lesson Guide — 18回目</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #111111; --gray: #666666; --lgray: #999999;
+  --border: #cccccc; --red: #cc0000; --bg: #f5f5f5; --white: #ffffff;
+  --yellow: #fffde7; --try-bg: #f0f7ff; --try-border: #90b8d8;
+  --g1: #fdf2e2; --g2: #eaf4fb; --g3: #f4eafb; --g1-sub: #fef8ef;
+  --g1-border: #e67e22; --g2-border: #2980b9; --g3-border: #8e44ad;
+}
+body { font-family: Arial, sans-serif; font-size: 15px; color: var(--black); background: var(--bg); padding-bottom: 60px; line-height: 1.6; }
+nav { position: sticky; top: 0; background: var(--white); border-bottom: 2px solid var(--black); padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 100; }
+nav a { font-size: 12px; color: var(--gray); text-decoration: none; padding: 3px 10px; border: 1px solid var(--border); border-radius: 3px; white-space: nowrap; }
+nav a:hover { background: var(--black); color: var(--white); }
+.page { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+.title-bar { background: var(--white); border-bottom: 3px solid var(--black); padding: 20px 20px 14px; }
+.title-bar h1 { font-size: 26px; font-weight: 900; }
+.title-bar h1 span { font-size: 18px; font-weight: 400; color: var(--gray); margin-left: 8px; }
+.title-bar .sub { font-size: 14px; color: var(--black); font-weight: 700; margin-top: 4px; }
+.title-bar .toc { font-size: 13px; color: var(--gray); margin-top: 4px; }
+.section { background: var(--white); border: 1px solid var(--border); border-radius: 4px; margin: 20px 0; overflow: hidden; }
+.section-header { border-top: 3px solid var(--black); border-bottom: 3px solid var(--black); padding: 10px 20px; font-size: 17px; font-weight: 700; }
+.section-header .ja { font-size: 13px; color: var(--gray); font-weight: 400; margin-left: 8px; }
+.section-body { padding: 20px; }
+h2 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+h2 .ja { font-size: 12px; color: var(--gray); font-weight: 400; margin-left: 6px; }
+h3 { font-size: 14px; font-weight: 700; margin: 14px 0 6px; }
+.intro-example { border-left: 3px solid var(--border); padding: 8px 14px; margin: 0 0 14px; background: transparent; }
+.intro-example .intro-label { font-size: 11px; font-weight: 700; color: var(--lgray); letter-spacing: 1px; margin-bottom: 6px; }
+.intro-example .intro-line { font-family: monospace; font-size: 14px; margin: 4px 0 2px; }
+.intro-example .intro-en { color: var(--lgray); font-size: 12px; font-style: italic; margin: 0 0 6px; }
+.logic-box { border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; margin: 12px 0; background: #fafafa; }
+.logic-box p { font-size: 14px; margin: 4px 0; }
+.logic-box .ja { color: var(--gray); font-size: 12px; margin: 2px 0 8px; }
+.structure { border: 1px solid var(--gray); font-family: monospace; font-size: 14px; padding: 10px 14px; margin: 10px 0; background: #fafafa; border-radius: 3px; }
+.structure div { margin: 2px 0; }
+.legend { font-size: 11px; color: var(--lgray); margin: -6px 0 10px 2px; font-style: italic; }
+.rule-box { background: #fafafa; border: 1px solid var(--border); border-radius: 3px; padding: 10px 14px; margin: 10px 0; font-size: 13px; }
+.check-pair { border: 3px solid var(--black); border-radius: 4px; padding: 12px 16px; margin: 10px 0; }
+.check-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.check-row + .check-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; }
+.check-mark { font-size: 18px; font-weight: 700; flex-shrink: 0; }
+.check-mark.ok { color: var(--black); }
+.check-mark.ng { color: var(--red); }
+.check-text { font-family: monospace; font-size: 15px; }
+.check-text.ng { color: var(--red); }
+.check-reason { color: var(--gray); font-size: 13px; margin-top: 3px; margin-left: 28px; font-style: italic; display: block; width: 100%; }
+.example-box { border: 3px solid var(--black); border-radius: 4px; padding: 12px 16px; margin: 10px 0; }
+.example-label { font-weight: 700; font-size: 12px; letter-spacing: 1px; margin-bottom: 8px; }
+.example-line { font-family: monospace; font-size: 14px; margin: 3px 0; }
+.example-line.en { color: var(--lgray); font-size: 12px; font-style: italic; font-family: Arial, sans-serif; }
+.note { border-left: 4px solid var(--black); padding: 10px 14px; margin: 14px 0; font-size: 13px; }
+.note-label { font-weight: 700; margin-bottom: 6px; }
+.note ul { padding-left: 16px; }
+.note li { margin: 4px 0; }
+.note .ja { color: var(--gray); font-size: 12px; }
+.summary-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+.summary-table th, .summary-table td { border: 1px solid var(--border); padding: 7px 10px; vertical-align: top; }
+.summary-table th { font-weight: 700; background: #fafafa; }
+.step-box { margin: 12px 0; }
+.step-row { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14px; }
+.step-num { background: var(--black); color: var(--white); font-size: 12px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-content { flex: 1; }
+.step-content .ja { color: var(--gray); font-size: 12px; margin-top: 2px; }
+.try-box { background: var(--try-bg); border: 2px solid var(--try-border); border-radius: 4px; padding: 14px 16px; margin: 14px 0; }
+.try-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--try-border); margin-bottom: 10px; }
+.try-prompt { font-size: 14px; margin: 6px 0; }
+.try-prompt .ja { color: var(--gray); font-size: 12px; }
+.try-line { font-family: monospace; font-size: 15px; margin: 8px 0 20px; padding-bottom: 32px; color: var(--lgray); }
+.transform { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; flex-wrap: wrap; line-height: 2.2; }
+.t-base { font-family: monospace; font-size: 17px; white-space: nowrap; }
+.t-del  { font-family: monospace; font-size: 17px; color: var(--red); text-decoration: line-through; white-space: nowrap; }
+.t-add  { font-family: monospace; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; white-space: nowrap; }
+.t-plus  { font-size: 15px; color: var(--gray); }
+.t-arrow { font-size: 15px; color: var(--gray); }
+.t-roma  { font-size: 11px; color: var(--gray); display: block; margin: 0 0 8px; font-style: italic; }
+.group-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px; margin-right: 4px; white-space: nowrap; }
+.gb1 { background: var(--g1); color: var(--g1-border); border: 1px solid var(--g1-border); }
+.gb2 { background: var(--g2); color: var(--g2-border); border: 1px solid var(--g2-border); }
+.gb3 { background: var(--g3); color: var(--g3-border); border: 1px solid var(--g3-border); }
+.exception-box { border: 2px solid #e67e22; border-radius: 4px; padding: 12px 16px; margin: 10px 0; background: var(--yellow); font-size: 13px; }
+.exception-label { font-weight: 700; color: #e67e22; margin-bottom: 6px; }
+/* ふつう形 大テーブル */
+.plain-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0; }
+.plain-table th, .plain-table td { border: 1px solid var(--border); padding: 7px 10px; vertical-align: middle; }
+.plain-table th { background: #fafafa; font-weight: 700; text-align: center; }
+.plain-table .cat-row td { background: var(--bg); font-weight: 700; font-size: 12px; color: var(--gray); letter-spacing: 0.5px; }
+.plain-table .form-plain { font-family: monospace; font-weight: 700; color: #1a5ca8; }
+.plain-table .form-ex { font-family: monospace; color: var(--black); }
+/* グループ別テーブル */
+.group-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 16px; }
+.group-table th, .group-table td { border: 1px solid var(--border); padding: 7px 10px; vertical-align: top; }
+.group-table th { font-weight: 700; background: #fafafa; text-align: center; }
+.group-table .grp1 { background: var(--g1); }
+.group-table .grp2 { background: var(--g2); }
+.group-table .grp3 { background: var(--g3); }
+/* 名詞修飾 clause box */
+.clause-box { background: #fafafa; border: 1px solid var(--border); border-radius: 4px; padding: 14px 18px; margin: 12px 0; font-size: 14px; }
+.clause-box .clause-label { font-size: 11px; font-weight: 700; color: var(--lgray); letter-spacing: 1px; margin-bottom: 8px; }
+.clause-sentence { font-family: monospace; font-size: 15px; line-height: 2.2; }
+.clause-bracket { color: #1a5ca8; font-weight: 700; }
+.clause-noun { background: #fffde7; border: 1px solid #e6c000; border-radius: 2px; padding: 1px 4px; font-weight: 700; }
+.clause-arrow { color: var(--lgray); font-size: 12px; font-style: italic; margin-top: 4px; }
+ruby rt { font-size: 10px; color: var(--lgray); }
+@media print {
+  nav { display: none !important; }
+  body { background: #fff; font-size: 13px; }
+  .page { max-width: 100%; padding: 0; }
+  .section { border: 1px solid #999; margin: 10px 0; page-break-inside: avoid; }
+  .check-text.ng { color: #000; text-decoration: line-through; }
+  .check-mark.ng { color: #000; }
+  a { color: #000; text-decoration: none; }
+  .try-box { background: #fff; border: 1px solid #555; }
+  .try-line { padding-bottom: 32px; margin-bottom: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <div class="page">
+    <h1>JLPT N5 <span>Japanese Lesson Guide</span></h1>
+    <div class="sub">18<ruby>回目<rt>かいめ</rt></ruby></div>
+    <div class="toc">
+      1. ふつう<ruby>形<rt>けい</rt></ruby> &nbsp;|&nbsp;
+      2. <ruby>名詞修飾<rt>めいししゅうしょく</rt></ruby> &nbsp;|&nbsp;
+      3. <ruby>何<rt>なに</rt></ruby>か／どこか／だれか &nbsp;|&nbsp;
+      4. 〜ましょうか
+    </div>
+  </div>
+</div>
+
+<nav>
+  <a href="#s1">1. ふつう<ruby>形<rt>けい</rt></ruby> Plain form</a>
+  <a href="#s2">2. <ruby>名詞修飾<rt>めいししゅうしょく</rt></ruby> Noun modification</a>
+  <a href="#s3">3. <ruby>何<rt>なに</rt></ruby>か／どこか／だれか</a>
+  <a href="#s4">4. 〜ましょうか</a>
+  <a href="#summary">まとめ Summary</a>
+</nav>
+
+<div class="page">
+
+<!-- ══════════════════════════════════════════
+     SECTION 1: ふつう形
+══════════════════════════════════════════ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    1. ふつう<ruby>形<rt>けい</rt></ruby>
+    <span class="ja">Plain form — the casual / inside-sentence form</span>
+  </div>
+  <div class="section-body">
+
+    <!-- 導入例文 -->
+    <div class="intro-example">
+      <div class="intro-label">INTRO EXAMPLES → まず<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>てみましょう。</div>
+      <div class="intro-line"><ruby>書<rt>か</rt></ruby>き<strong>ます</strong> → <ruby>書<rt>か</rt></ruby><span style="color:var(--red);font-weight:700;">く</span></div>
+      <div class="intro-en">write (polite) → write (plain) — dictionary form</div>
+      <div class="intro-line">げんき<strong>です</strong> → げんき<span style="color:var(--red);font-weight:700;">だ</span></div>
+      <div class="intro-en">healthy (polite) → healthy (plain) — na-adjective / noun plain form</div>
+    </div>
+
+    <!-- ロジックボックス -->
+    <div class="logic-box">
+      <p>You have been using the <strong>polite form</strong> (ていねい<ruby>形<rt>けい</rt></ruby>: 〜です・〜ます) in class. The <strong>plain form</strong> (ふつう<ruby>形<rt>けい</rt></ruby>) is a different way of saying the same thing.</p>
+      <div class="ja">→ これまで「ていねい<ruby>形<rt>けい</rt></ruby>」（〜です・〜ます）を<ruby>使<rt>つか</rt></ruby>ってきました。「ふつう<ruby>形<rt>けい</rt></ruby>」は<ruby>同<rt>おな</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>のくだけた<ruby>形<rt>かたち</rt></ruby>です。(The plain form expresses the same meaning in a casual way.)</div>
+      <p style="margin-top:8px;">The plain form is used in three main situations:</p>
+      <div class="ja" style="margin-bottom:6px;">→ ふつう<ruby>形<rt>けい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>主<rt>おも</rt></ruby>な<ruby>場面<rt>ばめん</rt></ruby>は3つです。</div>
+      <p>① Casual conversation between friends or family
+        <span style="color:var(--lgray);font-size:12px;"> → <ruby>友達<rt>ともだち</rt></ruby>や<ruby>家族<rt>かぞく</rt></ruby>との<ruby>会話<rt>かいわ</rt></ruby></span>
+      </p>
+      <p>② Inside sentences — before a noun (→ Section 2)
+        <span style="color:var(--lgray);font-size:12px;"> → <ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>文<rt>ぶん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う</span>
+      </p>
+      <p>③ Before grammar patterns (e.g. 〜と<ruby>思<rt>おも</rt></ruby>います、〜から、〜けど)
+        <span style="color:var(--lgray);font-size:12px;"> → <ruby>文法<rt>ぶんぽう</rt></ruby>パターンの<ruby>前<rt>まえ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う</span>
+      </p>
+    </div>
+
+    <!-- ふつう形 vs じしょ形 -->
+    <div class="note" style="border-left-color:#2980b9;">
+      <div class="note-label">📝 ふつう<ruby>形<rt>けい</rt></ruby> vs じしょ<ruby>形<rt>けい</rt></ruby> — What is the difference?
+        <span class="ja" style="font-weight:400;">「ふつう<ruby>形<rt>けい</rt></ruby>」と「じしょ<ruby>形<rt>けい</rt></ruby>」のちがい</span>
+      </div>
+      <p style="font-size:13px;"><strong>ふつう<ruby>形<rt>けい</rt></ruby></strong> (plain form) is the <strong>group name</strong> for all four casual forms of a verb — present, negative, past, and past negative.
+        <span style="color:var(--lgray);font-size:11px;"> → 「ふつう<ruby>形<rt>けい</rt></ruby>」は<ruby>動詞<rt>どうし</rt></ruby>の4つのくだけた<ruby>形<rt>かたち</rt></ruby>（<ruby>現在<rt>げんざい</rt></ruby>・<ruby>否定<rt>ひてい</rt></ruby>・<ruby>過去<rt>かこ</rt></ruby>・<ruby>過去否定<rt>かこひてい</rt></ruby>）のまとめた<ruby>名前<rt>なまえ</rt></ruby>です。</span>
+      </p>
+      <p style="font-size:13px;margin-top:8px;"><strong>じしょ<ruby>形<rt>けい</rt></ruby></strong> (dictionary form) is <strong>one specific form</strong> inside ふつう<ruby>形<rt>けい</rt></ruby> — the plain present / affirmative form. It is the form you find in a dictionary.
+        <span style="color:var(--lgray);font-size:11px;"> → 「じしょ<ruby>形<rt>けい</rt></ruby>」は「ふつう<ruby>形<rt>けい</rt></ruby>」の<ruby>中<rt>なか</rt></ruby>の1つ。<ruby>辞書<rt>じしょ</rt></ruby>に<ruby>載<rt>の</rt></ruby>っている<ruby>現在<rt>げんざい</rt></ruby>・<ruby>肯定<rt>こうてい</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>です。</span>
+      </p>
+      <div style="margin-top:10px;font-size:13px;background:#f0f7ff;border-radius:3px;padding:10px 14px;font-family:monospace;">
+        ふつう<ruby>形<rt>けい</rt></ruby> ＝ {
+        <span style="display:block;margin-left:16px;"><strong style="color:#1a5ca8;">じしょ<ruby>形<rt>けい</rt></ruby></strong>（<ruby>書<rt>か</rt></ruby>く）← "write" — <strong>this is one of the four</strong></span>
+        <span style="display:block;margin-left:16px;">ない<ruby>形<rt>けい</rt></ruby>（<ruby>書<rt>か</rt></ruby>かない）← "don't write"</span>
+        <span style="display:block;margin-left:16px;">た<ruby>形<rt>けい</rt></ruby>（<ruby>書<rt>か</rt></ruby>いた）← "wrote"</span>
+        <span style="display:block;margin-left:16px;">なかった<ruby>形<rt>けい</rt></ruby>（<ruby>書<rt>か</rt></ruby>かなかった）← "didn't write"</span>
+        }
+      </div>
+    </div>
+
+    <!-- 大変換テーブル -->
+    <h2>ていねい<ruby>形<rt>けい</rt></ruby> → ふつう<ruby>形<rt>けい</rt></ruby> <span class="ja">Polite → Plain conversion table</span></h2>
+
+    <table class="plain-table">
+      <thead>
+        <tr>
+          <th style="width:34%;">ていねい<ruby>形<rt>けい</rt></ruby><br><span style="font-weight:400;font-size:11px;">Polite form</span></th>
+          <th style="width:34%;">ふつう<ruby>形<rt>けい</rt></ruby><br><span style="font-weight:400;font-size:11px;">Plain form</span></th>
+          <th><ruby>例<rt>れい</rt></ruby><br><span style="font-weight:400;font-size:11px;">Example</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 動詞 -->
+        <tr class="cat-row">
+          <td colspan="3"><ruby>動詞<rt>どうし</rt></ruby> Verbs</td>
+        </tr>
+        <tr>
+          <td>Vます<ruby>形<rt>けい</rt></ruby>＋ます</td>
+          <td class="form-plain">Vじしょ<ruby>形<rt>けい</rt></ruby></td>
+          <td class="form-ex"><ruby>書<rt>か</rt></ruby>く<br><span style="color:var(--lgray);font-size:11px;">write</span></td>
+        </tr>
+        <tr>
+          <td>Vます<ruby>形<rt>けい</rt></ruby>＋ません</td>
+          <td class="form-plain">Vない<ruby>形<rt>けい</rt></ruby>＋ない</td>
+          <td class="form-ex"><ruby>書<rt>か</rt></ruby>かない<br><span style="color:var(--lgray);font-size:11px;">don't write</span></td>
+        </tr>
+        <tr>
+          <td>Vます<ruby>形<rt>けい</rt></ruby>＋ました</td>
+          <td class="form-plain">Vた<ruby>形<rt>けい</rt></ruby></td>
+          <td class="form-ex"><ruby>書<rt>か</rt></ruby>いた<br><span style="color:var(--lgray);font-size:11px;">wrote</span></td>
+        </tr>
+        <tr>
+          <td>Vます<ruby>形<rt>けい</rt></ruby>＋ませんでした</td>
+          <td class="form-plain">Vない<ruby>形<rt>けい</rt></ruby>＋なかった</td>
+          <td class="form-ex"><ruby>書<rt>か</rt></ruby>かなかった<br><span style="color:var(--lgray);font-size:11px;">didn't write</span></td>
+        </tr>
+        <!-- イ形容詞 -->
+        <tr class="cat-row">
+          <td colspan="3">イ<ruby>形容詞<rt>けいようし</rt></ruby> い-adjectives</td>
+        </tr>
+        <tr>
+          <td>Aい＋です</td>
+          <td class="form-plain">Aい</td>
+          <td class="form-ex"><ruby>大<rt>おお</rt></ruby>きい<br><span style="color:var(--lgray);font-size:11px;">is big</span></td>
+        </tr>
+        <tr>
+          <td>Aい→くないです</td>
+          <td class="form-plain">Aい→くない</td>
+          <td class="form-ex"><ruby>大<rt>おお</rt></ruby>きくない<br><span style="color:var(--lgray);font-size:11px;">is not big</span></td>
+        </tr>
+        <tr>
+          <td>Aい→かったです</td>
+          <td class="form-plain">Aい→かった</td>
+          <td class="form-ex"><ruby>大<rt>おお</rt></ruby>きかった<br><span style="color:var(--lgray);font-size:11px;">was big</span></td>
+        </tr>
+        <tr>
+          <td>Aい→くなかったです</td>
+          <td class="form-plain">Aい→くなかった</td>
+          <td class="form-ex"><ruby>大<rt>おお</rt></ruby>きくなかった<br><span style="color:var(--lgray);font-size:11px;">was not big</span></td>
+        </tr>
+        <!-- ナ形容詞 -->
+        <tr class="cat-row">
+          <td colspan="3">ナ<ruby>形容詞<rt>けいようし</rt></ruby> な-adjectives</td>
+        </tr>
+        <tr>
+          <td>Naな→です</td>
+          <td class="form-plain">Naな→だ</td>
+          <td class="form-ex">げんきだ<br><span style="color:var(--lgray);font-size:11px;">is healthy / energetic</span></td>
+        </tr>
+        <tr>
+          <td>Naな→ではありません／じゃありません</td>
+          <td class="form-plain">Naな→ではない／じゃない</td>
+          <td class="form-ex">げんきではない／じゃない<br><span style="color:var(--lgray);font-size:11px;">is not healthy / energetic</span></td>
+        </tr>
+        <tr>
+          <td>Naな→でした</td>
+          <td class="form-plain">Naな→だった</td>
+          <td class="form-ex">げんきだった<br><span style="color:var(--lgray);font-size:11px;">was healthy / energetic</span></td>
+        </tr>
+        <tr>
+          <td>Naな→ではありませんでした／じゃありませんでした</td>
+          <td class="form-plain">Naな→ではなかった／じゃなかった</td>
+          <td class="form-ex">げんきではなかった／じゃなかった<br><span style="color:var(--lgray);font-size:11px;">was not healthy / energetic</span></td>
+        </tr>
+        <!-- 名詞 -->
+        <tr class="cat-row">
+          <td colspan="3"><ruby>名詞<rt>めいし</rt></ruby> Nouns</td>
+        </tr>
+        <tr>
+          <td>N＋です</td>
+          <td class="form-plain">N＋だ</td>
+          <td class="form-ex"><ruby>学生<rt>がくせい</rt></ruby>だ<br><span style="color:var(--lgray);font-size:11px;">is a student</span></td>
+        </tr>
+        <tr>
+          <td>N＋ではありません／じゃありません</td>
+          <td class="form-plain">N＋ではない／じゃない</td>
+          <td class="form-ex"><ruby>学生<rt>がくせい</rt></ruby>ではない／じゃない<br><span style="color:var(--lgray);font-size:11px;">is not a student</span></td>
+        </tr>
+        <tr>
+          <td>N＋でした</td>
+          <td class="form-plain">N＋だった</td>
+          <td class="form-ex"><ruby>学生<rt>がくせい</rt></ruby>だった<br><span style="color:var(--lgray);font-size:11px;">was a student</span></td>
+        </tr>
+        <tr>
+          <td>N＋ではありませんでした／じゃありませんでした</td>
+          <td class="form-plain">N＋ではなかった／じゃなかった</td>
+          <td class="form-ex"><ruby>学生<rt>がくせい</rt></ruby>ではなかった／じゃなかった<br><span style="color:var(--lgray);font-size:11px;">was not a student</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 動詞グループ別詳細 -->
+    <h2><ruby>動詞<rt>どうし</rt></ruby>のふつう<ruby>形<rt>けい</rt></ruby>：グループ別ルール <span class="ja">Verb plain forms by group</span></h2>
+
+    <p style="font-size:13px; margin-bottom:10px;">Verbs have 4 plain forms. The rules differ by verb group — here is a full breakdown.
+      <span style="color:var(--lgray);font-size:11px;">→ <ruby>動詞<rt>どうし</rt></ruby>のふつう<ruby>形<rt>けい</rt></ruby>は4つあります。グループによって<ruby>作<rt>つく</rt></ruby>り<ruby>方<rt>かた</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>います。</span>
+    </p>
+
+    <!-- じしょ形 -->
+    <h3>① じしょ<ruby>形<rt>けい</rt></ruby>（ふつう<ruby>形<rt>けい</rt></ruby>・<ruby>現在<rt>げんざい</rt></ruby>）<span style="font-size:12px;font-weight:400;color:var(--gray);margin-left:6px;">Dictionary form — plain present</span></h3>
+
+    <div class="logic-box">
+      <p>The dictionary form is the base form of a verb — how it appears in a dictionary. It ends in a "u" sound (う段).</p>
+      <div class="ja">→ じしょ<ruby>形<rt>けい</rt></ruby>は<ruby>辞書<rt>じしょ</rt></ruby>に<ruby>載<rt>の</rt></ruby>っている<ruby>基本形<rt>きほんけい</rt></ruby>です。<ruby>語尾<rt>ごび</rt></ruby>は「う<ruby>段<rt>だん</rt></ruby>」（く・む・る など）になります。(The dictionary form ends in a "u" sound.)</div>
+    </div>
+
+    <table class="group-table">
+      <thead>
+        <tr>
+          <th style="width:120px;"><ruby>グループ<rt></rt></ruby></th>
+          <th><ruby>ルール<rt></rt></ruby> Rule</th>
+          <th><ruby>例<rt>れい</rt></ruby> Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp1">
+          <td><span class="group-badge gb1">グループⅠ</span></td>
+          <td>Change the "i" sound ending → "u" sound ending.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ ます<ruby>形<rt>けい</rt></ruby>の「い<ruby>段<rt>だん</rt></ruby>」を「う<ruby>段<rt>だん</rt></ruby>」に<ruby>変<rt>か</rt></ruby>える。</span>
+          </td>
+          <td style="font-family:monospace;"><ruby>書<rt>か</rt></ruby>き → <ruby>書<rt>か</rt></ruby>く<br>
+            <span style="color:var(--lgray);font-size:11px;">ka<strong>ki</strong> → ka<strong>ku</strong></span><br>
+            <ruby>飲<rt>の</rt></ruby>み → <ruby>飲<rt>の</rt></ruby>む<br>
+            <span style="color:var(--lgray);font-size:11px;">no<strong>mi</strong> → no<strong>mu</strong></span>
+          </td>
+        </tr>
+        <tr class="grp2">
+          <td><span class="group-badge gb2">グループⅡ</span></td>
+          <td>Remove ます, add る.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ ます<ruby>形<rt>けい</rt></ruby>から「ます」を<ruby>取<rt>と</rt></ruby>り、「る」をつける。</span>
+          </td>
+          <td style="font-family:monospace;"><ruby>食<rt>た</rt></ruby>べます → <ruby>食<rt>た</rt></ruby>べる<br>
+            <span style="color:var(--lgray);font-size:11px;">tabe<strong>masu</strong> → tabe<strong>ru</strong></span><br>
+            <ruby>見<rt>み</rt></ruby>ます → <ruby>見<rt>み</rt></ruby>る<br>
+            <span style="color:var(--lgray);font-size:11px;">mi<strong>masu</strong> → mi<strong>ru</strong></span>
+          </td>
+        </tr>
+        <tr class="grp3">
+          <td><span class="group-badge gb3">グループⅢ</span></td>
+          <td>Irregular — memorize as a set.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ <ruby>不規則<rt>ふきそく</rt></ruby>。<ruby>丸ごと覚<rt>まるごとおぼ</rt></ruby>える。</span>
+          </td>
+          <td style="font-family:monospace;">します → する<br>
+            <ruby>来<rt>き</rt></ruby>ます → <ruby>来<rt>く</rt></ruby>る<br>
+            <span style="color:var(--lgray);font-size:11px;">pronunciation: き → く</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ない形 -->
+    <h3>② ない<ruby>形<rt>けい</rt></ruby>（ふつう<ruby>形<rt>けい</rt></ruby>・<ruby>現在否定<rt>げんざいひてい</rt></ruby>）<span style="font-size:12px;font-weight:400;color:var(--gray);margin-left:6px;">Nai-form — plain negative present</span></h3>
+
+    <div class="logic-box">
+      <p>The ない-form means "not do ~". It is the plain (casual) negative.</p>
+      <div class="ja">→ ない<ruby>形<rt>けい</rt></ruby>は「〜しない」という<ruby>意味<rt>いみ</rt></ruby>のふつう<ruby>形<rt>けい</rt></ruby>の<ruby>否定<rt>ひてい</rt></ruby>です。(Nai-form = plain negative, "not do ~".)</div>
+    </div>
+
+    <table class="group-table">
+      <thead>
+        <tr>
+          <th style="width:120px;"><ruby>グループ<rt></rt></ruby></th>
+          <th><ruby>ルール<rt></rt></ruby> Rule</th>
+          <th><ruby>例<rt>れい</rt></ruby> Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp1">
+          <td><span class="group-badge gb1">グループⅠ</span></td>
+          <td>Change the "i" sound → "a" sound, then add ない.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ ます<ruby>形<rt>けい</rt></ruby>の「い<ruby>段<rt>だん</rt></ruby>」を「あ<ruby>段<rt>だん</rt></ruby>」に<ruby>変<rt>か</rt></ruby>え、「ない」をつける。</span><br>
+            <span style="color:var(--red);font-size:11px;">⚠️ Exception: 〜います → わない (not いない)<br>→ <ruby>買<rt>か</rt></ruby>います → <ruby>買<rt>か</rt></ruby>わない</span>
+          </td>
+          <td style="font-family:monospace;"><ruby>書<rt>か</rt></ruby>き → <ruby>書<rt>か</rt></ruby>かない<br>
+            <span style="color:var(--lgray);font-size:11px;">ka<strong>ki</strong> → ka<strong>ka</strong>nai</span><br>
+            <ruby>飲<rt>の</rt></ruby>み → <ruby>飲<rt>の</rt></ruby>まない<br>
+            <span style="color:var(--lgray);font-size:11px;">no<strong>mi</strong> → no<strong>ma</strong>nai</span>
+          </td>
+        </tr>
+        <tr class="grp2">
+          <td><span class="group-badge gb2">グループⅡ</span></td>
+          <td>Remove ます, add ない.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ ます<ruby>形<rt>けい</rt></ruby>から「ます」を<ruby>取<rt>と</rt></ruby>り、「ない」をつける。</span>
+          </td>
+          <td style="font-family:monospace;"><ruby>食<rt>た</rt></ruby>べます → <ruby>食<rt>た</rt></ruby>べない<br>
+            <span style="color:var(--lgray);font-size:11px;">tabe<strong>masu</strong> → tabe<strong>nai</strong></span><br>
+            <ruby>見<rt>み</rt></ruby>ます → <ruby>見<rt>mi</rt></ruby>ない<br>
+            <span style="color:var(--lgray);font-size:11px;">mi<strong>masu</strong> → mi<strong>nai</strong></span>
+          </td>
+        </tr>
+        <tr class="grp3">
+          <td><span class="group-badge gb3">グループⅢ</span></td>
+          <td>Irregular — memorize as a set.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ <ruby>不規則<rt>ふきそく</rt></ruby>。<ruby>丸ごと覚<rt>まるごとおぼ</rt></ruby>える。</span>
+          </td>
+          <td style="font-family:monospace;">します → しない<br>
+            <ruby>来<rt>き</rt></ruby>ます → <ruby>来<rt>こ</rt></ruby>ない<br>
+            <span style="color:var(--lgray);font-size:11px;">pronunciation: き → こ</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- た形 -->
+    <h3>③ た<ruby>形<rt>けい</rt></ruby>（ふつう<ruby>形<rt>けい</rt></ruby>・<ruby>過去<rt>かこ</rt></ruby>）<span style="font-size:12px;font-weight:400;color:var(--gray);margin-left:6px;">Ta-form — plain past</span></h3>
+
+    <div class="logic-box">
+      <p>The た-form is the plain past tense. It is made from the て-form — just change て → た and で → だ.</p>
+      <div class="ja">→ た<ruby>形<rt>けい</rt></ruby>はふつう<ruby>形<rt>けい</rt></ruby>の<ruby>過去形<rt>かこけい</rt></ruby>です。て<ruby>形<rt>けい</rt></ruby>から「て」→「た」、「で」→「だ」に<ruby>変<rt>か</rt></ruby>えるだけです。(Plain past = te-form with て→た / で→だ.)</div>
+    </div>
+
+    <table class="group-table">
+      <thead>
+        <tr>
+          <th style="width:120px;"><ruby>グループ<rt></rt></ruby></th>
+          <th><ruby>ルール<rt></rt></ruby> Rule</th>
+          <th><ruby>例<rt>れい</rt></ruby> Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp1">
+          <td><span class="group-badge gb1">グループⅠ</span></td>
+          <td>Same pattern as て-form: て → た, で → だ.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ て<ruby>形<rt>けい</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じパターン。て→た、で→だ。</span>
+          </td>
+          <td style="font-family:monospace;"><ruby>書<rt>か</rt></ruby>きます → <ruby>書<rt>か</rt></ruby>いた<br>
+            <span style="color:var(--lgray);font-size:11px;">kai<strong>te</strong> → kai<strong>ta</strong></span><br>
+            <ruby>飲<rt>の</rt></ruby>みます → <ruby>飲<rt>の</rt></ruby>んだ<br>
+            <span style="color:var(--lgray);font-size:11px;">non<strong>de</strong> → non<strong>da</strong></span>
+          </td>
+        </tr>
+        <tr class="grp2">
+          <td><span class="group-badge gb2">グループⅡ</span></td>
+          <td>Remove ます, add た.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ ます<ruby>形<rt>けい</rt></ruby>から「ます」を<ruby>取<rt>と</rt></ruby>り、「た」をつける。</span>
+          </td>
+          <td style="font-family:monospace;"><ruby>食<rt>た</rt></ruby>べます → <ruby>食<rt>た</rt></ruby>べた<br>
+            <span style="color:var(--lgray);font-size:11px;">tabe<strong>masu</strong> → tabe<strong>ta</strong></span><br>
+            <ruby>見<rt>み</rt></ruby>ます → <ruby>見<rt>み</rt></ruby>た<br>
+            <span style="color:var(--lgray);font-size:11px;">mi<strong>masu</strong> → mi<strong>ta</strong></span>
+          </td>
+        </tr>
+        <tr class="grp3">
+          <td><span class="group-badge gb3">グループⅢ</span></td>
+          <td>Irregular — memorize as a set.<br>
+            <span style="color:var(--lgray);font-size:11px;">→ <ruby>不規則<rt>ふきそく</rt></ruby>。<ruby>丸ごと覚<rt>まるごとおぼ</rt></ruby>える。</span>
+          </td>
+          <td style="font-family:monospace;">します → した<br>
+            <ruby>来<rt>き</rt></ruby>ます → <ruby>来<rt>き</rt></ruby>た
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- なかった形 -->
+    <h3>④ なかった<ruby>形<rt>けい</rt></ruby>（ふつう<ruby>形<rt>けい</rt></ruby>・<ruby>過去否定<rt>かこひてい</rt></ruby>）<span style="font-size:12px;font-weight:400;color:var(--gray);margin-left:6px;">Nakatta-form — plain past negative</span></h3>
+
+    <div class="logic-box">
+      <p>The plain past negative. It is made from the ない-form — just change ない → なかった.</p>
+      <div class="ja">→ ふつう<ruby>形<rt>けい</rt></ruby>の<ruby>過去否定<rt>かこひてい</rt></ruby>。ない<ruby>形<rt>けい</rt></ruby>から「ない」→「なかった」に<ruby>変<rt>か</rt></ruby>えるだけです。(Past negative = nai-form with ない→なかった.)</div>
+    </div>
+
+    <div class="transform">
+      <span class="t-base">Vない</span>
+      <span class="t-del">い</span>
+      <span class="t-arrow">→</span>
+      <span class="t-base">Vな</span>
+      <span class="t-add">かった</span>
+    </div>
+    <span class="t-roma">All groups: nai-form → remove い, add <strong>かった</strong></span>
+
+    <table class="group-table">
+      <thead>
+        <tr>
+          <th style="width:120px;"><ruby>グループ<rt></rt></ruby></th>
+          <th><ruby>例<rt>れい</rt></ruby> Example</th>
+          <th><ruby>意味<rt>いみ</rt></ruby> Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp1">
+          <td><span class="group-badge gb1">グループⅠ</span></td>
+          <td style="font-family:monospace;"><ruby>書<rt>か</rt></ruby>かない → <ruby>書<rt>か</rt></ruby>かなかった</td>
+          <td>did not write</td>
+        </tr>
+        <tr class="grp2">
+          <td><span class="group-badge gb2">グループⅡ</span></td>
+          <td style="font-family:monospace;"><ruby>食<rt>た</rt></ruby>べない → <ruby>食<rt>た</rt></ruby>べなかった</td>
+          <td>did not eat</td>
+        </tr>
+        <tr class="grp3">
+          <td><span class="group-badge gb3">グループⅢ</span></td>
+          <td style="font-family:monospace;">しない → しなかった<br><ruby>来<rt>こ</rt></ruby>ない → <ruby>来<rt>こ</rt></ruby>なかった</td>
+          <td>did not do<br>did not come</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ○/× -->
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text">きのう <ruby>友達<rt>ともだち</rt></ruby>と <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby><strong>た</strong>。</span>
+        <span class="check-reason">グループⅡ: <ruby>見<rt>み</rt></ruby>ます → <ruby>見<rt>み</rt></ruby>た. Correct plain past form.
+          <span style="color:var(--lgray);font-size:11px;">→ 「<ruby>見<rt>み</rt></ruby>ます」（グループⅡ）→ ます<ruby>形<rt>けい</rt></ruby>から「ます」を<ruby>取<rt>と</rt></ruby>り「た」をつける。(Yesterday I watched a movie with a friend.)</span>
+        </span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng">きのう <ruby>友達<rt>ともだち</rt></ruby>と <ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby><span style="color:var(--red);">ました</span>。</span>
+        <span class="check-reason" style="color:var(--red);">「ました」is the polite past form — not the plain form. In casual speech, use 「<ruby>見<rt>mi</rt></ruby>た」.
+          <span style="color:var(--lgray);font-size:11px;">→「ました」はていねい<ruby>形<rt>けい</rt></ruby>です。ふつう<ruby>形<rt>けい</rt></ruby>（くだけた<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>）は「<ruby>見<rt>mi</rt></ruby>た」です。</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- TRY IT -->
+    <div class="try-box">
+      <div class="try-label">✏️ TRY IT! <ruby>自分<rt>じぶん</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてみよう</div>
+      <div class="try-prompt">Change the verb to plain form: <ruby>飲<rt>の</rt></ruby>みます → ？　　<ruby>食<rt>た</rt></ruby>べません → ？　　しました → ？
+        <div class="ja">→ <ruby>動詞<rt>どうし</rt></ruby>をふつう<ruby>形<rt>けい</rt></ruby>に<ruby>変<rt>か</rt></ruby>えましょう。</div>
+      </div>
+      <div class="try-line">① <ruby>飲<rt>の</rt></ruby>みます → ＿＿＿＿　　② <ruby>食<rt>た</rt></ruby>べません → ＿＿＿＿　　③ しました → ＿＿＿＿</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 2: 名詞修飾
+══════════════════════════════════════════ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    2. <ruby>名詞修飾<rt>めいししゅうしょく</rt></ruby>
+    <span class="ja">Noun modification — describing a noun with a clause</span>
+  </div>
+  <div class="section-body">
+
+    <!-- 導入例文 -->
+    <div class="intro-example">
+      <div class="intro-label">INTRO EXAMPLES → まず<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>てみましょう。</div>
+      <div class="intro-line">〈 えいごを <span style="color:var(--red);font-weight:700;"><ruby>教<rt>おし</rt></ruby>える</span> 〉 <ruby>仕事<rt>しごと</rt></ruby></div>
+      <div class="intro-en">a job <u>that teaches English</u> — the clause 〈 〉 describes the noun</div>
+      <div class="intro-line">〈 <ruby>東京<rt>とうきょう</rt></ruby>タワーで <span style="color:var(--red);font-weight:700;">とった</span> 〉 しゃしん</div>
+      <div class="intro-en">a photo <u>taken at Tokyo Tower</u> — the clause 〈 〉 describes the noun</div>
+    </div>
+
+    <!-- ロジックボックス -->
+    <div class="logic-box">
+      <p>In English, you can describe a noun with a relative clause: "the job <strong>that teaches English</strong>", "the photo <strong>taken at Tokyo Tower</strong>".</p>
+      <div class="ja">→ <ruby>英語<rt>えいご</rt></ruby>では「that〜」で<ruby>名詞<rt>めいし</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>できます。(In English, relative clauses describe nouns with "that ~".)</div>
+      <p style="margin-top:8px;">In Japanese, the describing clause comes <strong>before</strong> the noun, and the verb/adjective in the clause must be in <strong>plain form</strong> (ふつう<ruby>形<rt>けい</rt></ruby>).</p>
+      <div class="ja">→ <ruby>日本語<rt>にほんご</rt></ruby>では<ruby>説明<rt>せつめい</rt></ruby>する<ruby>節<rt>せつ</rt></ruby>は<ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ます。<ruby>節<rt>せつ</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby>はふつう<ruby>形<rt>けい</rt></ruby>にします。(The clause comes before the noun. Use plain form inside the clause.)</div>
+    </div>
+
+    <!-- 構造ビジュアル：Before/After -->
+    <h2><ruby>文<rt>ぶん</rt></ruby>の<ruby>構造<rt>こうぞう</rt></ruby> <span class="ja">Sentence structure</span></h2>
+
+    <div class="clause-box">
+      <div class="clause-label">ENGLISH ORDER</div>
+      <div class="clause-sentence">
+        My brother is looking for 〈 a job <span class="clause-bracket">that teaches English</span> 〉.
+      </div>
+      <div class="clause-arrow">↓ In Japanese: clause moves BEFORE the noun</div>
+    </div>
+
+    <div class="clause-box">
+      <div class="clause-label">JAPANESE ORDER</div>
+      <div class="clause-sentence">
+        <ruby>弟<rt>おとうと</rt></ruby>は 〈 えいごを <span class="clause-bracket"><ruby>教<rt>おし</rt></ruby>える</span> 〉 <span class="clause-noun"><ruby>仕事<rt>しごと</rt></ruby></span> を さがしています。
+      </div>
+      <div style="color:var(--lgray);font-size:12px;font-style:italic;margin-top:4px;">My younger brother is looking for a job that teaches English.</div>
+      <div style="color:var(--lgray);font-size:11px;margin-top:4px;">〈 clause in plain form 〉 + <span style="background:#fffde7;border:1px solid #e6c000;border-radius:2px;padding:1px 4px;">noun</span></div>
+    </div>
+
+    <!-- 構造式 -->
+    <div class="structure">
+      <div>〈 ふつう<ruby>形<rt>けい</rt></ruby> 〉 ＋ N</div>
+      <div style="color:var(--lgray);font-size:12px;margin-top:4px;font-style:italic;">clause in plain form + noun being described</div>
+    </div>
+    <div class="legend">N = noun（<ruby>名詞<rt>めいし</rt></ruby>）</div>
+
+    <!-- 特別ルール -->
+    <div class="exception-box">
+      <div class="exception-label">⚠️ Special rules — な-adjective and noun at the end of the clause
+        <span style="color:var(--gray);font-weight:400;font-size:12px;margin-left:6px;">→ <ruby>節<rt>せつ</rt></ruby>の<ruby>末尾<rt>まつび</rt></ruby>がナ<ruby>形容詞<rt>けいようし</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>のとき</span>
+      </div>
+      <p>When the last word in the clause is a <strong>na-adjective</strong> or a <strong>noun</strong>, the plain form 「だ」 changes:</p>
+      <div style="margin-top:8px;font-family:monospace;font-size:13px;">
+        Na ＋ <span style="text-decoration:line-through;color:var(--red);">だ</span> → Na ＋ <strong>な</strong> ＋ N
+        <span style="color:var(--lgray);font-size:11px;font-style:italic;margin-left:8px;">→ だ is replaced by な before the noun</span>
+      </div>
+      <div style="margin-top:6px;font-family:monospace;font-size:13px;">
+        N ＋ <span style="text-decoration:line-through;color:var(--red);">だ</span> → N ＋ <strong>の</strong> ＋ N
+        <span style="color:var(--lgray);font-size:11px;font-style:italic;margin-left:8px;">→ だ is replaced by の before the noun</span>
+      </div>
+      <div style="color:var(--gray);font-size:11px;margin-top:6px;">→ ナ<ruby>形容詞<rt>けいようし</rt></ruby>の「だ」は「な」に、<ruby>名詞<rt>めいし</rt></ruby>の「だ」は「の」に<ruby>変<rt>か</rt></ruby>わります。</div>
+    </div>
+
+    <!-- ○/× -->
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text">〈 えいごを <ruby>教<rt>おし</rt></ruby>え<strong>る</strong> 〉 <ruby>仕事<rt>しごと</rt></ruby></span>
+        <span class="check-reason">Plain form 「<ruby>教<rt>おし</rt></ruby>える」(Group II: remove ます, add る) before the noun. Correct.
+          <span style="color:var(--lgray);font-size:11px;">→ グループⅡ：「ます」を<ruby>取<rt>と</rt></ruby>り「る」をつける → <ruby>教<rt>おし</rt></ruby>える。<ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にふつう<ruby>形<rt>けい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>います。(a job that teaches English)</span>
+        </span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng">〈 えいごを <ruby>教<rt>おし</rt></ruby>え<span style="color:var(--red);">ます</span> 〉 <ruby>仕事<rt>しごと</rt></ruby></span>
+        <span class="check-reason" style="color:var(--red);">Inside a clause before a noun, you must use plain form — not polite form. 「<ruby>教<rt>おし</rt></ruby>えます」must become 「<ruby>教<rt>おし</rt></ruby>える」.
+          <span style="color:var(--lgray);font-size:11px;">→ <ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>節<rt>せつ</rt></ruby>ではていねい<ruby>形<rt>けい</rt></ruby>（〜ます）は<ruby>使<rt>つか</rt></ruby>えません。ふつう<ruby>形<rt>けい</rt></ruby>にします。</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <div class="example-box">
+      <div class="example-label">例1 EXAMPLE 1 — <ruby>動詞節<rt>どうしせつ</rt></ruby> Verb clause</div>
+      <div class="example-line"><ruby>弟<rt>おとうと</rt></ruby>は 〈 えいごを <ruby>教<rt>おし</rt></ruby>える 〉 <ruby>仕事<rt>しごと</rt></ruby>を さがしています。</div>
+      <div class="example-line en">My younger brother is looking for a job that teaches English.</div>
+      <div class="example-label" style="margin-top:12px;">例2 EXAMPLE 2 — <ruby>動詞節<rt>どうしせつ</rt></ruby> Verb clause（<ruby>過去形<rt>かこけい</rt></ruby>）</div>
+      <div class="example-line">これは 〈 <ruby>東京<rt>とうきょう</rt></ruby>タワーで とった 〉 しゃしんです。</div>
+      <div class="example-line en">This is a photo taken at Tokyo Tower.</div>
+    </div>
+
+    <!-- TRY IT -->
+    <div class="try-box">
+      <div class="try-label">✏️ TRY IT! <ruby>自分<rt>じぶん</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてみよう</div>
+      <div class="try-prompt">Describe a noun using a plain-form clause. What kind of person / place / thing is it?
+        <div class="ja">→ ふつう<ruby>形<rt>けい</rt></ruby>の<ruby>節<rt>せつ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って、<ruby>名詞<rt>めいし</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>してみましょう。</div>
+      </div>
+      <div class="try-line">〈 ＿＿＿＿＿＿＿＿＿ 〉 ＿＿＿＿＿＿</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3: 何か／どこか／だれか
+══════════════════════════════════════════ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    3. <ruby>何<rt>なに</rt></ruby>か／どこか／だれか
+    <span class="ja">Something / somewhere / someone — unspecified</span>
+  </div>
+  <div class="section-body">
+
+    <!-- 導入例文 -->
+    <div class="intro-example">
+      <div class="intro-label">INTRO EXAMPLES → まず<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>てみましょう。</div>
+      <div class="intro-line"><ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>ながら、<span style="color:var(--red);font-weight:700;"><ruby>何<rt>なに</rt></ruby>か</span> <ruby>飲<rt>の</rt></ruby>みたいです。</div>
+      <div class="intro-en">While watching a movie, I want to drink something.</div>
+      <div class="intro-line"><ruby>教室<rt>きょうしつ</rt></ruby>に <span style="color:var(--red);font-weight:700;">だれか</span> いますか。</div>
+      <div class="intro-en">Is there someone in the classroom?</div>
+    </div>
+
+    <!-- ロジックボックス -->
+    <div class="logic-box">
+      <p>Use these words when the thing, place, or person is <strong>not specified</strong> — you don't know exactly which one, or you don't need to say.</p>
+      <div class="ja">→ <ruby>物<rt>もの</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>人<rt>ひと</rt></ruby>を<ruby>特定<rt>とくてい</rt></ruby>しないときに<ruby>使<rt>つか</rt></ruby>います。「どれか」「どこか」「だれか」わからないとき、または<ruby>言<rt>い</rt></ruby>わなくてもいいときです。(Use when you don't know exactly which, or don't need to specify.)</div>
+      <p style="margin-top:10px;"><strong><ruby>何<rt>なに</rt></ruby>か</strong> — something (unspecified thing)
+        <span style="color:var(--lgray);font-size:11px;"> → <ruby>特定<rt>とくてい</rt></ruby>していない<ruby>物<rt>もの</rt></ruby></span>
+      </p>
+      <p><strong>どこか</strong> — somewhere (unspecified place)
+        <span style="color:var(--lgray);font-size:11px;"> → <ruby>特定<rt>とくてい</rt></ruby>していない<ruby>場所<rt>ばしょ</rt></ruby></span>
+      </p>
+      <p><strong>だれか</strong> — someone (unspecified person)
+        <span style="color:var(--lgray);font-size:11px;"> → <ruby>特定<rt>とくてい</rt></ruby>していない<ruby>人<rt>ひと</rt></ruby></span>
+      </p>
+    </div>
+
+    <!-- か vs も 比較 Note -->
+    <div class="note">
+      <div class="note-label">📝 Note — 〜か vs 〜も
+        <span class="ja" style="font-weight:400;">「か」と「も」のちがい</span>
+      </div>
+      <p style="font-size:13px;"><ruby>何<rt>なに</rt></ruby>か／どこか／だれか ＋ <strong>positive verb</strong> → "something / somewhere / someone"
+        <span class="ja">→ <ruby>肯定<rt>こうてい</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>と<ruby>使<rt>つか</rt></ruby>う</span>
+      </p>
+      <p style="font-size:13px;margin-top:6px;"><ruby>何<rt>なに</rt></ruby>も／どこも／だれも ＋ <strong>negative verb</strong> → "nothing / nowhere / nobody"
+        <span class="ja">→ <ruby>否定<rt>ひてい</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>と<ruby>使<rt>つか</rt></ruby>う（L17）</span>
+      </p>
+    </div>
+
+    <!-- ○/× -->
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text"><ruby>教室<rt>きょうしつ</rt></ruby>に <strong>だれか</strong> います<strong>か</strong>。</span>
+        <span class="check-reason">「だれか」＋ positive verb 「います」— asking if someone is there. Correct.
+          <span style="color:var(--lgray);font-size:11px;">→「だれか」は<ruby>肯定<rt>こうてい</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>と<ruby>使<rt>つか</rt></ruby>います。(Is there someone in the classroom?)</span>
+        </span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng"><ruby>教室<rt>きょうしつ</rt></ruby>に <strong>だれか</strong> い<span style="color:var(--red);">ません</span>。</span>
+        <span class="check-reason" style="color:var(--red);">「だれか」is used with positive verbs. For "nobody", use 「だれも〜ません」(Lesson 17).
+          <span style="color:var(--lgray);font-size:11px;">→「だれか」は<ruby>否定形<rt>ひていけい</rt></ruby>とは<ruby>使<rt>つか</rt></ruby>いません。「だれも〜ません」を<ruby>使<rt>つか</rt></ruby>います。（L17）</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <div class="example-box">
+      <div class="example-label">例1 EXAMPLE 1 — <ruby>何<rt>なに</rt></ruby>か (SOMETHING)</div>
+      <div class="example-line"><ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>ながら、<ruby>何<rt>なに</rt></ruby>か <ruby>飲<rt>の</rt></ruby>みたいです。</div>
+      <div class="example-line en">While watching a movie, I want to drink something.</div>
+      <div class="example-label" style="margin-top:12px;">例2 EXAMPLE 2 — どこか (SOMEWHERE)</div>
+      <div class="example-line">この こえは どこかで <ruby>聞<rt>き</rt></ruby>いた こえです。</div>
+      <div class="example-line en">This voice is a voice I heard somewhere.</div>
+      <div class="example-label" style="margin-top:12px;">例3 EXAMPLE 3 — だれか (SOMEONE)</div>
+      <div class="example-line"><ruby>教室<rt>きょうしつ</rt></ruby>に だれか いますか。</div>
+      <div class="example-line en">Is there someone in the classroom?</div>
+    </div>
+
+    <!-- TRY IT -->
+    <div class="try-box">
+      <div class="try-label">✏️ TRY IT! <ruby>自分<rt>じぶん</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてみよう</div>
+      <div class="try-prompt">Use 何か, どこか, or だれか to make a sentence.
+        <div class="ja">→「<ruby>何<rt>なに</rt></ruby>か」「どこか」「だれか」を<ruby>使<rt>つか</rt></ruby>って<ruby>文<rt>ぶん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りましょう。</div>
+      </div>
+      <div class="try-line">＿＿＿＿＿＿＿か ＿＿＿＿＿＿＿＿＿。</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 4: 〜ましょうか
+══════════════════════════════════════════ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    4. 〜ましょうか
+    <span class="ja">Shall I ~ / Shall we ~ — offer or suggestion</span>
+  </div>
+  <div class="section-body">
+
+    <!-- 導入例文 -->
+    <div class="intro-example">
+      <div class="intro-label">INTRO EXAMPLES → まず<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>てみましょう。</div>
+      <div class="intro-line">その <ruby>本<rt>ほん</rt></ruby> <ruby>持<rt>も</rt></ruby>ち<span style="color:var(--red);font-weight:700;">ましょうか</span>。</div>
+      <div class="intro-en">Shall I carry that book (for you)? — offering to help</div>
+      <div class="intro-line"><ruby>昼<rt>ひる</rt></ruby>ごはんを <ruby>食<rt>た</rt></ruby>べ<span style="color:var(--red);font-weight:700;">ましょうか</span>。</div>
+      <div class="intro-en">Shall we eat lunch? — suggesting doing together</div>
+    </div>
+
+    <!-- ロジックボックス -->
+    <div class="logic-box">
+      <p>「〜ましょうか」 has <strong>two uses</strong> depending on context:</p>
+      <div class="ja">→「〜ましょうか」には<ruby>文脈<rt>ぶんみゃく</rt></ruby>によって2つの<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>があります。(Two uses — context makes the meaning clear.)</div>
+      <p style="margin-top:10px;">① <strong>"Shall I do ~ for you?"</strong> — You offer to do something <em>alone</em> for someone.
+        <span style="color:var(--lgray);font-size:12px;"> → <ruby>自分<rt>じぶん</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>のために<ruby>何<rt>なに</rt></ruby>かをすることを<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>る</span>
+      </p>
+      <p style="margin-top:6px;">② <strong>"Shall we do ~?"</strong> — You suggest doing something <em>together</em>.
+        <span style="color:var(--lgray);font-size:12px;"> → <ruby>一緒<rt>いっしょ</rt></ruby>にすることを<ruby>提案<rt>ていあん</rt></ruby>する</span>
+      </p>
+    </div>
+
+    <!-- 構造式 -->
+    <div class="structure">
+      <div>Vます<ruby>形<rt>けい</rt></ruby> ＋ <strong>ましょうか</strong></div>
+    </div>
+    <div class="legend">V = verb（<ruby>動詞<rt>どうし</rt></ruby>）</div>
+
+    <!-- ○/× -->
+    <div class="check-pair">
+      <div class="check-row">
+        <span class="check-mark ok">○</span>
+        <span class="check-text">その <ruby>本<rt>ほん</rt></ruby> <ruby>持<rt>も</rt></ruby>ち<strong>ましょうか</strong>。</span>
+        <span class="check-reason">Vます形 「<ruby>持<rt>も</rt></ruby>ち」＋「ましょうか」— polite offer. Correct.
+          <span style="color:var(--lgray);font-size:11px;">→ ます<ruby>形<rt>けい</rt></ruby>「<ruby>持<rt>も</rt></ruby>ち」に「ましょうか」をつける。(Shall I carry that book for you?)</span>
+        </span>
+      </div>
+      <div class="check-row">
+        <span class="check-mark ng">×</span>
+        <span class="check-text ng">その <ruby>本<rt>ほん</rt></ruby> <ruby>持<rt>も</rt></ruby>ち<span style="color:var(--red);">ましょう</span>。</span>
+        <span class="check-reason" style="color:var(--red);">「〜ましょう」is a direct suggestion ("Let's do ~"), not an offer. To offer, add 「か」.
+          <span style="color:var(--lgray);font-size:11px;">→「〜ましょう」は「〜しましょう」という<ruby>提案<rt>ていあん</rt></ruby>です。<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>には「か」が<ruby>必要<rt>ひつよう</rt></ruby>です。</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <div class="example-box">
+      <div class="example-label">例1 EXAMPLE 1 — ① <ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby> Offering to help</div>
+      <div class="example-line">A：「その <ruby>本<rt>ほん</rt></ruby> <ruby>持<rt>も</rt></ruby>ちましょうか。」</div>
+      <div class="example-line en">A: "Shall I carry that book for you?"</div>
+      <div class="example-line">B：「おねがいします。」</div>
+      <div class="example-line en">B: "Yes, please."</div>
+      <div class="example-label" style="margin-top:12px;">例2 EXAMPLE 2 — ② <ruby>提案<rt>ていあん</rt></ruby> Suggesting together</div>
+      <div class="example-line">A：「12<ruby>時<rt>じ</rt></ruby>ですね。<ruby>昼<rt>ひる</rt></ruby>ごはんを <ruby>食<rt>た</rt></ruby>べましょうか。」</div>
+      <div class="example-line en">A: "It's 12 o'clock. Shall we eat lunch?"</div>
+      <div class="example-line">B：「そうですね。」</div>
+      <div class="example-line en">B: "That sounds good."</div>
+    </div>
+
+    <!-- TRY IT -->
+    <div class="try-box">
+      <div class="try-label">✏️ TRY IT! <ruby>自分<rt>じぶん</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてみよう</div>
+      <div class="try-prompt">Make an offer or suggestion using 〜ましょうか.
+        <div class="ja">→「〜ましょうか」を<ruby>使<rt>つか</rt></ruby>って、<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>か<ruby>提案<rt>ていあん</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りましょう。</div>
+      </div>
+      <div class="try-line">＿＿＿＿＿＿＿ましょうか。</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SUMMARY
+══════════════════════════════════════════ -->
+<div class="section" id="summary">
+  <div class="section-header">
+    まとめ <span class="ja">Summary</span>
+  </div>
+  <div class="section-body">
+
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th><ruby>項目<rt>こうもく</rt></ruby><br>Item</th>
+          <th><ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby><br>Use</th>
+          <th><ruby>例文<rt>れいぶん</rt></ruby><br>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ふつう<ruby>形<rt>けい</rt></ruby></strong><br><span style="color:var(--lgray);font-size:11px;">Plain form</span></td>
+          <td>Casual speech; used inside sentences before nouns; before grammar patterns.<br>
+            <span style="color:var(--lgray);font-size:11px;"><ruby>会話<rt>かいわ</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>・<ruby>文法<rt>ぶんぽう</rt></ruby>パターンの<ruby>前<rt>まえ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う</span>
+          </td>
+          <td><ruby>書<rt>か</rt></ruby>く、<ruby>食<rt>た</rt></ruby>べない、<ruby>見<rt>み</rt></ruby>た、しなかった<br>
+            <span style="color:var(--lgray);font-size:11px;">write / not eat / saw / did not do</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>〈 ふつう<ruby>形<rt>けい</rt></ruby> 〉＋N</strong><br><span style="color:var(--lgray);font-size:11px;"><ruby>名詞修飾<rt>めいししゅうしょく</rt></ruby></span></td>
+          <td>Describe a noun with a clause (relative clause). Clause comes before the noun in plain form.<br>
+            <span style="color:var(--lgray);font-size:11px;"><ruby>節<rt>せつ</rt></ruby>で<ruby>名詞<rt>めいし</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>する。<ruby>節<rt>せつ</rt></ruby>は<ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>・ふつう<ruby>形<rt>けい</rt></ruby>で</span>
+          </td>
+          <td>〈 えいごを <ruby>教<rt>おし</rt></ruby>える 〉 <ruby>仕事<rt>しごと</rt></ruby><br>
+            <span style="color:var(--lgray);font-size:11px;">a job that teaches English</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong><ruby>何<rt>なに</rt></ruby>か／どこか／だれか</strong></td>
+          <td>Unspecified thing / place / person. Used with positive verbs.<br>
+            <span style="color:var(--lgray);font-size:11px;"><ruby>不特定<rt>ふとくてい</rt></ruby>の<ruby>物<rt>もの</rt></ruby>・<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>人<rt>ひと</rt></ruby>。<ruby>肯定形<rt>こうていけい</rt></ruby>と<ruby>使<rt>つか</rt></ruby>う</span>
+          </td>
+          <td><ruby>何<rt>なに</rt></ruby>か <ruby>飲<rt>の</rt></ruby>みたいです。<br>
+            <span style="color:var(--lgray);font-size:11px;">I want to drink something.</span>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Vます<ruby>形<rt>けい</rt></ruby>＋ましょうか</strong></td>
+          <td>① Offer: "Shall I do ~ for you?"<br>② Suggestion: "Shall we do ~?"<br>
+            <span style="color:var(--lgray);font-size:11px;">①<ruby>申<rt>もう</rt></ruby>し<ruby>出<rt>で</rt></ruby>　②<ruby>提案<rt>ていあん</rt></ruby></span>
+          </td>
+          <td>① その <ruby>本<rt>ほん</rt></ruby> <ruby>持<rt>も</rt></ruby>ちましょうか。<br>
+            <span style="color:var(--lgray);font-size:11px;">Shall I carry that book?</span><br>
+            ② <ruby>食<rt>た</rt></ruby>べましょうか。<br>
+            <span style="color:var(--lgray);font-size:11px;">Shall we eat?</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <div class="note-label">📝 Note — Key Points
+        <span class="ja" style="font-weight:400;"> <ruby>重要<rt>じゅうよう</rt></ruby>ポイント</span>
+      </div>
+      <ul>
+        <li>Plain form is used <strong>inside</strong> sentences (before nouns, before grammar patterns) — not just in casual speech.
+          <div class="ja" style="color:var(--gray);font-size:12px;">→ ふつう<ruby>形<rt>けい</rt></ruby>は<ruby>文<rt>ぶん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>（<ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>・<ruby>文法<rt>ぶんぽう</rt></ruby>パターンの<ruby>前<rt>まえ</rt></ruby>）でも<ruby>使<rt>つか</rt></ruby>います。</div>
+        </li>
+        <li style="margin-top:8px;">For noun modification: the clause comes <strong>before</strong> the noun. Na-adjective: だ→な. Noun: だ→の.
+          <div class="ja" style="color:var(--gray);font-size:12px;">→ <ruby>名詞修飾<rt>めいししゅうしょく</rt></ruby>は<ruby>節<rt>せつ</rt></ruby>が<ruby>名詞<rt>めいし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ます。ナ<ruby>形容詞<rt>けいようし</rt></ruby>：だ→な。<ruby>名詞<rt>めいし</rt></ruby>：だ→の。</div>
+        </li>
+        <li style="margin-top:8px;">〜か (something/somewhere/someone) + positive verb ↔ 〜も (nothing/nowhere/nobody) + negative verb.
+          <div class="ja" style="color:var(--gray);font-size:12px;">→「〜か」は<ruby>肯定<rt>こうてい</rt></ruby>、「〜も」は<ruby>否定<rt>ひてい</rt></ruby>とセットで<ruby>使<rt>つか</rt></ruby>います。</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end .page -->
+</body>
+</html>
